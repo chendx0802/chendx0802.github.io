@@ -169,9 +169,9 @@ window.SITE_CONTENT = {
       },
       media: {
         type: "video",
-        src: "assets/videos/aerial-robot-202610.mp4",
-        preview: "assets/videos/aerial-robot-202610-preview.mp4",
-        poster: "assets/videos/aerial-robot-202610-poster.jpg",
+        src: "assets/videos/aerial-robot-202610.mp4?v=20261130-1",
+        preview: "assets/videos/aerial-robot-202610-preview.mp4?v=20261130-1",
+        poster: "assets/videos/aerial-robot-202610-poster.jpg?v=20261130-1",
         alt: { zh: "空中具身机器人自主写字任务演示", en: "Aerial embodied robot autonomous writing preview" },
       },
       badge: { zh: "新项目", en: "New Project" },
