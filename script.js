@@ -197,19 +197,7 @@ function renderHonors() {
   $("#honors-close").setAttribute("aria-label", zh ? "关闭" : "Close");
   $("#honors-prev").setAttribute("aria-label", zh ? "上一张" : "Previous certificate");
   $("#honors-next").setAttribute("aria-label", zh ? "下一张" : "Next certificate");
-  $("#honors-list").innerHTML = content.honors.map(group => `
-    <div>
-      <h3>${escapeHtml(localized(group.title))}</h3>
-      ${group.awards.map(award => {
-        const start = certificates.findIndex(item => item.file === award.certificates[0].file);
-        const years = award.certificates.map(item => item.year).reverse().join(" · ");
-        return `<button type="button" class="honor-row" data-start="${start}" aria-haspopup="dialog">
-          <span>${escapeHtml(localized(award.title))}</span>
-          <small>${escapeHtml(years)}</small>
-          <span aria-hidden="true">↗</span>
-        </button>`;
-      }).join("")}
-    </div>`).join("");
+  $("#honors-summary").textContent = localized(content.honorsSummary);
 }
 
 function renderText() {
@@ -363,10 +351,6 @@ function stepHonor(direction) {
 }
 
 $("#view-honors").addEventListener("click", () => openHonors(0));
-$("#honors-list").addEventListener("click", event => {
-  const row = event.target.closest(".honor-row");
-  if (row) openHonors(Number(row.dataset.start));
-});
 $("#honors-prev").addEventListener("click", () => stepHonor(-1));
 $("#honors-next").addEventListener("click", () => stepHonor(1));
 $("#honors-play").addEventListener("click", () => setRotation(!rotationTimer));

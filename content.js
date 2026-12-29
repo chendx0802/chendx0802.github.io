@@ -357,6 +357,11 @@ window.SITE_CONTENT = {
     },
   ],
 
+  honorsSummary: {
+    zh: "获得国家奖学金及校长奖学金等荣誉。",
+    en: "My honors include the National Scholarship and the President’s Scholarship.",
+  },
+
   honors: [
     {
       title: { zh: "奖学金", en: "Scholarships" },
