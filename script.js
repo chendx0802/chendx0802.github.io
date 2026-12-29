@@ -330,7 +330,7 @@ function showHonor(index) {
 
 function setRotation(playing) {
   clearInterval(rotationTimer);
-  rotationTimer = playing ? setInterval(() => showHonor(currentHonor + 1), 5500) : null;
+  rotationTimer = playing ? setInterval(() => showHonor(currentHonor + 1), 3000) : null;
   const play = $("#honors-play");
   play.textContent = playing ? "Ⅱ" : "▶";
   play.setAttribute("aria-label", playing
