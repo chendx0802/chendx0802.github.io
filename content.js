@@ -15,6 +15,7 @@ window.SITE_CONTENT = {
       publications: { zh: "项目与论文", en: "Selected Work" },
       education: { zh: "教育经历", en: "Education" },
       experience: { zh: "工作与实习", en: "Experience" },
+      honors: { zh: "已获荣誉", en: "Honors & Awards" },
       contact: { zh: "给我留言", en: "Leave a Message" },
     },
   },
@@ -356,6 +357,53 @@ window.SITE_CONTENT = {
     },
   ],
 
+  honors: [
+    {
+      title: { zh: "奖学金", en: "Scholarships" },
+      awards: [
+        {
+          title: { zh: "硕士研究生国家奖学金", en: "National Scholarship for Master’s Students" },
+          issuer: { zh: "中华人民共和国教育部", en: "Ministry of Education, China" },
+          certificates: [{ year: "2025", file: "national-2025.jpg" }],
+        },
+        {
+          title: { zh: "研究生校长奖学金", en: "President’s Scholarship for Graduate Students" },
+          certificates: [{ year: "2025", file: "president-2025.jpg" }],
+        },
+        {
+          title: { zh: "研究生优秀奖学金、学业奖学金（一等）", en: "Merit and Academic Scholarships (First Class)" },
+          certificates: [
+            { year: "2025", file: "academic-2025.jpg" },
+            { year: "2024", file: "academic-2024.jpg" },
+          ],
+        },
+      ],
+    },
+    {
+      title: { zh: "荣誉称号", en: "Academic Honors" },
+      awards: [
+        {
+          title: { zh: "三好研究生标兵", en: "Model Graduate Student" },
+          certificates: [{ year: "2024–2025", file: "model-2025.jpg" }],
+        },
+        {
+          title: { zh: "三好研究生", en: "Outstanding Graduate Student" },
+          certificates: [
+            { year: "2024–2025", file: "merit-2025.jpg" },
+            { year: "2023–2024", file: "merit-2024.jpg" },
+          ],
+        },
+        {
+          title: { zh: "优秀研究生干部", en: "Outstanding Graduate Student Leader" },
+          certificates: [
+            { year: "2024–2025", file: "leadership-2025.jpg" },
+            { year: "2023–2024", file: "leadership-2024.jpg" },
+          ],
+        },
+      ],
+    },
+  ],
+
   contact: {
     /*
      * 正式收取留言前，把下面地址替换成你的 Formspree 地址：
@@ -400,8 +448,8 @@ window.SITE_CONTENT = {
       en: "© 2026 Dingxiong Chen",
     },
     updated: {
-      zh: "最后更新：2026 年 10 月",
-      en: "Last updated October 2026",
+      zh: "最后更新：2026 年 12 月",
+      en: "Last updated December 2026",
     },
   },
 };

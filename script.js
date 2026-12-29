@@ -181,6 +181,37 @@ function renderTimeline(target, items) {
     .join("");
 }
 
+const certificates = content.honors.flatMap(group =>
+  group.awards.flatMap(award =>
+    award.certificates.map(cert => ({ ...cert, title: award.title, issuer: award.issuer })),
+  ),
+);
+
+function renderHonors() {
+  const zh = state.lang === "zh";
+  $("#honors-title").textContent = localized(content.site.sections.honors);
+  $("#view-honors span").textContent = zh
+    ? `查看全部 ${certificates.length} 张证书`
+    : `View all ${certificates.length} certificates`;
+  $("#honors-gallery-title").textContent = zh ? "荣誉证书" : "Certificates";
+  $("#honors-close").setAttribute("aria-label", zh ? "关闭" : "Close");
+  $("#honors-prev").setAttribute("aria-label", zh ? "上一张" : "Previous certificate");
+  $("#honors-next").setAttribute("aria-label", zh ? "下一张" : "Next certificate");
+  $("#honors-list").innerHTML = content.honors.map(group => `
+    <div>
+      <h3>${escapeHtml(localized(group.title))}</h3>
+      ${group.awards.map(award => {
+        const start = certificates.findIndex(item => item.file === award.certificates[0].file);
+        const years = award.certificates.map(item => item.year).reverse().join(" · ");
+        return `<button type="button" class="honor-row" data-start="${start}" aria-haspopup="dialog">
+          <span>${escapeHtml(localized(award.title))}</span>
+          <small>${escapeHtml(years)}</small>
+          <span aria-hidden="true">↗</span>
+        </button>`;
+      }).join("")}
+    </div>`).join("");
+}
+
 function renderText() {
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
   document.title = localized(content.site.title);
@@ -214,6 +245,7 @@ function render() {
   renderPublications();
   renderTimeline("#education-list", content.education);
   renderTimeline("#experience-list", content.experience);
+  renderHonors();
 }
 
 function applyTheme() {
@@ -271,6 +303,112 @@ videoDialog.addEventListener("close", () => {
   document.body.classList.remove("video-dialog-open");
   document.querySelectorAll(".video-preview video").forEach((video) => video.play().catch(() => {}));
 });
+
+const honorsDialog = $("#honors-dialog");
+const stage = $("#honors-stage");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let currentHonor = 0;
+let rotationTimer;
+
+function showHonor(index) {
+  const count = certificates.length;
+  currentHonor = (index + count) % count;
+  const item = certificates[currentHonor];
+  const issuer = item.issuer || {
+    zh: "南京信息工程大学",
+    en: "Nanjing University of Information Science and Technology",
+  };
+  $("#honor-name").textContent = localized(item.title);
+  $("#honor-detail").textContent = `${item.year} · ${localized(issuer)}`;
+  $("#honors-count").textContent = `${currentHonor + 1} / ${count}`;
+
+  // Keep each slide in place so it can move between the center and the wings.
+  certificates.forEach((cert, i) => {
+    const distance = (i - currentHonor + count) % count;
+    const offset = distance > count / 2 ? distance - count : distance;
+    let image = stage.children[i];
+    if (!image) {
+      image = document.createElement("img");
+      image.draggable = false;
+      stage.append(image);
+    }
+    if (Math.abs(offset) <= 1 && !image.hasAttribute("src")) {
+      image.src = "assets/honors/" + cert.file;
+    }
+    image.alt = offset === 0 ? `${localized(cert.title)} · ${cert.year}` : "";
+    image.dataset.offset = offset;
+  });
+}
+
+function setRotation(playing) {
+  clearInterval(rotationTimer);
+  rotationTimer = playing ? setInterval(() => showHonor(currentHonor + 1), 5500) : null;
+  const play = $("#honors-play");
+  play.textContent = playing ? "Ⅱ" : "▶";
+  play.setAttribute("aria-label", playing
+    ? localized({ zh: "暂停轮播", en: "Pause slideshow" })
+    : localized({ zh: "开始轮播", en: "Play slideshow" }));
+  $(".honors-caption").setAttribute("aria-live", playing ? "off" : "polite");
+}
+
+function openHonors(index) {
+  showHonor(index);
+  honorsDialog.showModal();
+  setRotation(!reducedMotion.matches);
+}
+
+function stepHonor(direction) {
+  setRotation(false);
+  showHonor(currentHonor + direction);
+}
+
+$("#view-honors").addEventListener("click", () => openHonors(0));
+$("#honors-list").addEventListener("click", event => {
+  const row = event.target.closest(".honor-row");
+  if (row) openHonors(Number(row.dataset.start));
+});
+$("#honors-prev").addEventListener("click", () => stepHonor(-1));
+$("#honors-next").addEventListener("click", () => stepHonor(1));
+$("#honors-play").addEventListener("click", () => setRotation(!rotationTimer));
+$("#honors-close").addEventListener("click", () => honorsDialog.close());
+honorsDialog.addEventListener("close", () => setRotation(false));
+honorsDialog.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight") stepHonor(1);
+  if (event.key === "ArrowLeft") stepHonor(-1);
+});
+honorsDialog.addEventListener("click", event => {
+  if (event.target !== honorsDialog) return;
+  const rect = honorsDialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) honorsDialog.close();
+});
+
+let touchStart;
+stage.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  touchStart = event.clientX;
+  stage.setPointerCapture(event.pointerId);
+});
+stage.addEventListener("pointercancel", () => { touchStart = undefined; });
+stage.addEventListener("pointerup", event => {
+  if (!event.isPrimary || touchStart === undefined) return;
+  const delta = touchStart - event.clientX;
+  touchStart = undefined;
+  if (Math.abs(delta) > 36) return stepHonor(Math.sign(delta));
+  const center = stage.querySelector('[data-offset="0"]').getBoundingClientRect();
+  if (event.clientX < center.left) stepHonor(-1);
+  else if (event.clientX > center.right) stepHonor(1);
+  else setRotation(!rotationTimer);
+});
+let lastWheel = 0;
+stage.addEventListener("wheel", event => {
+  if (event.ctrlKey) return;
+  event.preventDefault();
+  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  if (Math.abs(delta) < 2 || event.timeStamp - lastWheel < 400) return;
+  lastWheel = event.timeStamp;
+  stepHonor(Math.sign(delta));
+}, { passive: false });
 
 const messageForm = $("#message-form");
 const submitButton = $("#message-submit");

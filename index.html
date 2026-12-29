@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="陈丁熊的个人学术主页，展示研究方向、教育经历、项目与论文。"
+      content="陈丁熊的个人学术主页，展示研究方向、教育经历、项目与论文及已获荣誉。"
     />
     <meta name="color-scheme" content="light dark" />
     <title>Dingxiong Chen · 陈丁熊</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20261130-1" />
-    <script src="content.js?v=20261130-1" defer></script>
-    <script src="script.js?v=20261019-3" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261230-1" />
+    <script src="content.js?v=20261230-1" defer></script>
+    <script src="script.js?v=20261230-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
@@ -88,8 +88,25 @@
           </div>
         </section>
 
-        <section class="content-section" id="contact" aria-labelledby="contact-title">
+        <section class="content-section" id="honors" aria-labelledby="honors-title">
           <div class="section-label" aria-hidden="true">05</div>
+          <div class="section-body">
+            <div class="honors-heading">
+              <h2 id="honors-title"></h2>
+              <button type="button" id="view-honors" aria-haspopup="dialog">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="6" y="4" width="16" height="13" rx="2"/>
+                  <path d="M2 8v10a3 3 0 0 0 3 3h13M6 14l5-5 4 4 3-3 4 4"/>
+                </svg>
+                <span></span>
+              </button>
+            </div>
+            <div id="honors-list"></div>
+          </div>
+        </section>
+
+        <section class="content-section" id="contact" aria-labelledby="contact-title">
+          <div class="section-label" aria-hidden="true">06</div>
           <div class="section-body contact-layout">
             <div class="contact-intro">
               <h2 id="contact-title"></h2>
@@ -145,6 +162,24 @@
         <button id="project-video-close" type="button" aria-label="Close video" autofocus>×</button>
       </div>
       <video id="project-full-video" controls playsinline preload="none"></video>
+    </dialog>
+
+    <dialog id="honors-dialog" aria-labelledby="honors-gallery-title">
+      <div class="honors-toolbar">
+        <h2 id="honors-gallery-title"></h2>
+        <button type="button" class="control-button" id="honors-close" autofocus>×</button>
+      </div>
+      <div id="honors-stage"></div>
+      <div class="honors-caption" aria-atomic="true">
+        <h3 id="honor-name"></h3>
+        <p id="honor-detail"></p>
+      </div>
+      <div class="honors-controls">
+        <button type="button" class="control-button" id="honors-prev">←</button>
+        <span id="honors-count"></span>
+        <button type="button" class="control-button" id="honors-next">→</button>
+        <button type="button" class="control-button" id="honors-play"></button>
+      </div>
     </dialog>
 
     <noscript>
